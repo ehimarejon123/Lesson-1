@@ -1,0 +1,31 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+culmen_length = df['culmen_length_mm']
+bins_cl = [30, 35, 40, 45, 50, 55, 60]
+plt.hist(culmen_length, bins=bins_cl, rwidth=0.9, color='b')
+plt.xlabel('Culmen Length (mm)')
+plt.ylabel('Frequency')
+plt.title('Culmen Length Distribution')
+plt.show()
+culmen_depth = df['culmen_depth_mm']
+bins_cd = [13, 15, 17, 19, 21, 23]
+plt.hist(culmen_depth, bins=bins_cd, rwidth=0.9, color='g')
+plt.xlabel('Culmen Depth (mm)')
+plt.ylabel('Frequency')
+plt.title('Culmen Depth Distribution')
+plt.show()
+flipper_length = df['flipper_length_mm']
+bins_fl = [170, 185, 200, 215, 230, 245]
+plt.hist(flipper_length, bins=bins_fl, rwidth=0.9, color='r')
+plt.xlabel('Flipper Length (mm)')
+plt.ylabel('Frequency')
+plt.title('Flipper Length Distribution')
+plt.show()
+body_mass = df['body_mass_g']
+bins_bm = [2500, 3300, 4100, 4900, 5700, 6500]
+plt.hist(body_mass, bins=bins_bm, rwidth=0.9, color='y')
+plt.xlabel('Body Mass (g)')
+plt.ylabel('Frequency')
+plt.title('Body Mass Distribution')
+plt.show()
