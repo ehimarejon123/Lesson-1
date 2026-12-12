@@ -1,0 +1,32 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv('penguins_size.csv')
+
+plt.figure(figsize=(8, 5))
+sns.scatterplot(data=df, x='culmen_length_mm', y='body_mass_g', hue='species')
+plt.title('Culmen Length vs. Body Mass')
+plt.xlabel('Culmen Length (mm)')
+plt.ylabel('Body Mass (g)')
+plt.show()
+
+plt.figure(figsize=(8, 5))
+sns.scatterplot(data=df, x='culmen_depth_mm', y='body_mass_g', hue='species')
+plt.title('Culmen Depth vs. Body Mass')
+plt.xlabel('Culmen Depth (mm)')
+plt.ylabel('Body Mass (g)')
+plt.show()
+
+sns.pairplot(df, hue='species')
+plt.show()
+
+df_sorted = df[['culmen_length_mm', 'body_mass_g']].dropna().sort_values('culmen_length_mm')
+
+plt.figure(figsize=(8, 5))
+plt.fill_between(df_sorted['culmen_length_mm'], df_sorted['body_mass_g'], color='skyblue', alpha=0.5)
+plt.plot(df_sorted['culmen_length_mm'], df_sorted['body_mass_g'], color='Slateblue', alpha=0.8)
+plt.title('Area Graph: Culmen Length vs. Body Mass')
+plt.xlabel('Culmen Length (mm)')
+plt.ylabel('Body Mass (g)')
+plt.show()
