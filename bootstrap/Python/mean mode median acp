@@ -1,0 +1,13 @@
+import pandas as pd
+import statistics as stats
+df = pd.read_csv('Bestseller Books.csv')
+df.info()
+categorical_features = df.select_dtypes(include=['object']).columns.tolist()
+quantitative_features = df.select_dtypes(include=['int64', 'float64']).columns.tolist()
+print("Categorical Features:", categorical_features)
+print("Quantitative Features:", quantitative_features)
+print(df.isnull().sum())
+df = df.dropna()
+print("User Rating - Mean:", df['User Rating'].mean(), "Median:", df['User Rating'].median(), "Mode:", stats.mode(df['User Rating']))
+print("Price - Mean:", df['Price'].mean(), "Median:", df['Price'].median(), "Mode:", stats.mode(df['Price']))
+print("Reviews - Mean:", df['Reviews'].mean(), "Median:", df['Reviews'].median(), "Mode:", stats.mode(df['Reviews']))
