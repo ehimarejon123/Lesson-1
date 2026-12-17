@@ -1,0 +1,23 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+df = pd.read_csv('bestsellers.csv')
+print(df.isnull().sum())
+df = df.dropna()
+print(df['Price'].quantile(0.10))
+q1_price = df['Price'].quantile(0.25)
+q2_price = df['Price'].quantile(0.50)
+q3_price = df['Price'].quantile(0.75)
+iqr_price = q3_price - q1_price
+print(q1_price, q2_price, q3_price, iqr_price)
+q1_rating = df['User Rating'].quantile(0.25)
+q2_rating = df['User Rating'].quantile(0.50)
+q3_rating = df['User Rating'].quantile(0.75)
+iqr_rating = q3_rating - q1_rating
+print(q1_rating, q2_rating, q3_rating, iqr_rating)
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+sns.boxplot(y=df['Price'])
+plt.subplot(1, 2, 2)
+sns.boxplot(y=df['User Rating'])
+plt.show()
