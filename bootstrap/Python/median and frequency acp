@@ -1,0 +1,27 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+data = pd.read_csv('Data_Distribution.csv')
+
+print(data[['Survived', 'Pclass']].median())
+print(data['Survived'].value_counts())
+print(data['Gender'].value_counts())
+print(data['Embarked'].value_counts())
+
+sns.countplot(x='Survived', data=data)
+plt.show()
+
+sns.countplot(x='Gender', data=data)
+plt.show()
+
+sns.countplot(x='Embarked', data=data)
+plt.show()
+
+data['Gender'] = data['Gender'].map({'male': 0, 'female': 1})
+data['Embarked'] = data['Embarked'].map({'S': 0, 'C': 1, 'Q': 2})
+print(data[['Survived', 'Gender', 'Embarked']].median())
+print(data[['Age', 'Fare']].median())
+data['Fare'] = np.log1p(data['Fare'])
+sns.histplot(data['Fare'], kde=True)
+plt.show()
