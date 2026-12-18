@@ -1,0 +1,47 @@
+import pandas as pd
+import numpy as np
+from scipy.stats import chi2_contingency, f_oneway, pearsonr
+
+df = pd.read_csv('bestsellers with categories.csv')
+print(df.head())
+
+print("\n--- 1. Null Values ---")
+print(df.isnull().sum())
+
+print("\n--- 2. Handle Missing Values ---")
+if df.isnull().sum().sum() > 0:
+    df.dropna(inplace=True)
+    print("Missing values dropped.")
+else:
+    print("No missing values found.")
+
+print("\n--- 3. Categorical Features Check ---")
+print(df['Genre'].value_counts())
+print("Unique Authors:", df['Author'].nunique())
+print("Unique Names:", df['Name'].nunique())
+
+print("\n--- 4. Binning User Rating ---")
+bins = [0, 4.5, 5.0]
+labels = ['good', 'excellent']
+df['Rating_Category'] = pd.cut(df['User Rating'], bins=bins, labels=labels)
+print(df[['User Rating', 'Rating_Category']].head(10))
+print(df['Rating_Category'].value_counts())
+
+print("\n--- 5. Skewness of Numerical Features ---")
+numerical_cols = ['User Rating', 'Reviews', 'Price', 'Year']
+for col in numerical_cols:
+    print(f"{col}: {df[col].skew():.4f}")
+
+print("\n--- 6. Association: User Rating and Genre ---")
+contingency_table = pd.crosstab(df['Genre'], df['Rating_Category'])
+chi2, p_val_chi, dof, ex = chi2_contingency(contingency_table)
+print(f"Chi-Square p-value: {p_val_chi:.4f}")
+
+fiction_ratings = df[df['Genre'] == 'Fiction']['User Rating']
+nonfiction_ratings = df[df['Genre'] == 'Non Fiction']['User Rating']
+f_stat, p_val_anova = f_oneway(fiction_ratings, nonfiction_ratings)
+print(f"ANOVA p-value: {p_val_anova:.4f}")
+
+print("\n--- 7. Association: User Rating and Price ---")
+corr, p_val_corr = pearsonr(df['User Rating'], df['Price'])
+print(f"Pearson Correlation: {corr:.4f}, p-value: {p_val_corr:.4f}")
